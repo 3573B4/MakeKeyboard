@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
-#include "MKKeyCodes.h"
+#include "../KeyCodes/KeyCodes.h"
 
 //==================================================
 // Estado de una tecla

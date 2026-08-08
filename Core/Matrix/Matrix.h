@@ -2,9 +2,8 @@
 #define MK_MATRIX_H
 
 #include <Arduino.h>
-#include "MKConfig.h"
-#include "MKTypes.h"
-
+#include "../../Boards/Prototype2x4/Config.h"
+#include "../Types/Types.h"
 
 class MKMatrix
 {

@@ -1,7 +1,7 @@
-#include "MKMatrix.h"
+#include "Matrix.h"
 
-#include "MKConfig.h"
-#include "MKKeymap.h"
+#include "../../Boards/Prototype2x4/Config.h"
+#include "../Keymap/Keymap.h"
 
 void MKMatrix::Begin()
 {

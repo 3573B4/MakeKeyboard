@@ -1,4 +1,4 @@
-#include "MKConfig.h"
+#include "Config.h"
 
 //==================================================
 // Definición de pines

@@ -3,7 +3,9 @@
 
 #include <Arduino.h>
 
-#include "MKMatrix.h"
+#include "../Matrix/Matrix.h"
+
+
 
 class MKKeyboard
 {
