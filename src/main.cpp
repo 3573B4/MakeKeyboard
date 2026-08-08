@@ -4,7 +4,8 @@
 
 #include "../Core/Keyboard/Keyboard.h"
 
-MKKeyboard Keyboard;
+using ActiveBoard = Prototype2x4;
+MKKeyboard<ActiveBoard> Keyboard;
 
 void setup() {
   Serial.begin(115200);

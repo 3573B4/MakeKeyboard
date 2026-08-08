@@ -3,3 +3,42 @@
 #include "Config.h"
 #include "Keymap.h"
 
+#include "../../Core/KeyCodes/KeyCodes.h"
+
+//==================================================
+// Make Keyboard
+// Board: Prototype2x4
+//==================================================
+//
+// Este archivo representa la configuración completa
+// del teclado Prototype2x4.
+//
+// El Core no debe conocer directamente este Board.
+// main.cpp seleccionará el Board que se utilizará.
+//
+
+struct Prototype2x4
+{
+    // Número de filas
+    static constexpr uint8_t Rows = ROWS;
+    // Número de columnas
+    static constexpr uint8_t Cols = COLS;
+
+    // Pines de las filas
+    static const uint8_t* GetRowPins()
+    {
+        return RowPins;
+    }
+
+    // Pines de las columnas
+    static const uint8_t* GetColPins()
+    {
+        return ColPins;
+    }
+
+    // Obtener código de una tecla
+    static MKKeyCode GetKey(uint8_t row, uint8_t col)
+    {
+        return BOARD_KEYMAP[row][col];
+    }
+};
