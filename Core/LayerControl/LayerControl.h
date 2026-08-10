@@ -103,6 +103,9 @@ public:
             return false;
         }
 
+        //======== Guardar Layer antes de procesar ========//
+        uint8_t previousLayer = Layers.GetLayer();
+
         //==================================================
         // Layer momentáneo
         //==================================================
@@ -116,6 +119,11 @@ public:
             {
                 Layers.PopLayer();
             }
+
+            uint8_t currentLayer = Layers.GetLayer();
+
+            PrintLayerEvent(event, action,
+                previousLayer, currentLayer);
 
             return true;
         }
@@ -146,11 +154,17 @@ public:
                 }
             }
 
+            uint8_t currentLayer = Layers.GetLayer();
+
+            PrintLayerEvent(event, action,
+                previousLayer, currentLayer);
+
             return true;
         }
 
         return false;
     }
+
     //================== Apply ==================//
     // Aplica el Layer actualmente activo al evento. 
     // 
@@ -164,9 +178,7 @@ public:
     //      Key 
     // 
     //================================================== 
-    void Apply( 
-        MKKeyEvent& event 
-    ) 
+    void Apply(MKKeyEvent& event) 
     { 
         Layers.Process(event); 
     }
@@ -179,11 +191,9 @@ public:
         return Layers.GetLayer();
     }
 
-
     //==================================================
     // GetPreviousLayer
     //==================================================
-
     uint8_t GetPreviousLayer() const
     {
         return Layers.GetPreviousLayer();
@@ -192,6 +202,94 @@ public:
 
 private:
 
+    //==================================================
+    // PrintLayerEvent
+    //==================================================
+    //
+    // Diagnóstico de LayerControl.
+    //
+    // Cada evento de Layer genera exactamente
+    // una línea en el Monitor Serial.
+    //
+    // Ejemplo:
+    //
+    // [LayerControl] Pressed  R0 C0 Action: Momentary
+    // Layer: 0 -> 1
+    //
+    //==================================================
+
+    void PrintLayerEvent(
+        const MKKeyEvent& event,
+        const MKLayerAction& action,
+        uint8_t previousLayer,
+        uint8_t currentLayer
+    )
+    {
+        Serial.print("[LayerControl] ");
+
+        //==================================================
+        // Estado
+        //==================================================
+
+        if (event.State == MKKeyState::Pressed)
+        {
+            Serial.print("Pressed ");
+        }
+        else if (event.State == MKKeyState::Released)
+        {
+            Serial.print("Released");
+        }
+        else
+        {
+            Serial.print("None    ");
+        }
+
+
+        //==================================================
+        // Posición física
+        //==================================================
+
+        Serial.print(" R");
+        Serial.print(event.Row);
+
+        Serial.print(" C");
+        Serial.print(event.Col);
+
+
+        //==================================================
+        // Tipo de acción
+        //==================================================
+
+        Serial.print(" Action: ");
+
+        switch (action.Type)
+        {
+            case MKLayerActionType::Momentary:
+                Serial.print("Momentary");
+                break;
+
+            case MKLayerActionType::Toggle:
+                Serial.print("Toggle   ");
+                break;
+
+            default:
+                Serial.print("None     ");
+                break;
+        }
+
+
+        //==================================================
+        // Cambio de Layer
+        //==================================================
+
+        Serial.print(" Layer: ");
+        Serial.print(previousLayer);
+
+        Serial.print(" -> ");
+
+        Serial.println(currentLayer);
+    }
+    
     //============ Administrador de Layers ============//
     MKLayers<Board> Layers;
 };
