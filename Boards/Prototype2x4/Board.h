@@ -16,6 +16,10 @@
 // El Core no debe conocer directamente este Board.
 // main.cpp seleccionará el Board que se utilizará.
 //
+// Toda configuración específica de esta placa 
+// debe permanecer aquí o en los archivos de 
+// configuración de esta Board. 
+//==================================================
 
 struct Prototype2x4
 {
@@ -23,7 +27,10 @@ struct Prototype2x4
     static constexpr uint8_t Rows = ROWS;
     // Número de columnas
     static constexpr uint8_t Cols = COLS;
-
+    
+    // Tiempo de debounce en milisegundos 
+    static constexpr uint32_t DebounceTime = 5;
+    
     // Pines de las filas
     static const uint8_t* GetRowPins()
     {

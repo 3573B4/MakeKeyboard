@@ -17,6 +17,14 @@
 //
 // El debounce funciona de manera independiente
 // para cada tecla de la matriz.
+// 
+// El tiempo de debounce es proporcionado por 
+// la Board mediante: 
+// 
+//      Board::DebounceTime 
+// 
+// De esta manera Core no conoce ningún valor 
+// específico de una Board.
 //==================================================
 
 template <typename Board>
@@ -24,16 +32,11 @@ class MKDebounce
 {
 public:
 
-    static constexpr uint32_t DebounceTime = 5;
-
-
     void Begin();
-
 
     void ProcessRawEvent(
         const MKKeyEvent& event
     );
-
 
     bool Update(
         MKKeyEvent& event
@@ -43,13 +46,9 @@ public:
 private:
 
     bool StableState[Board::Rows][Board::Cols];
-
     bool PendingState[Board::Rows][Board::Cols];
-
     bool Pending[Board::Rows][Board::Cols];
-
     uint32_t PendingTime[Board::Rows][Board::Cols];
-
     MKKeyEvent PendingEvent[Board::Rows][Board::Cols];
 };
 
@@ -57,7 +56,6 @@ private:
 //==================================================
 // Begin
 //==================================================
-
 template <typename Board>
 void MKDebounce<Board>::Begin()
 {
@@ -66,23 +64,15 @@ void MKDebounce<Board>::Begin()
         for (uint8_t col = 0; col < Board::Cols; col++)
         {
             StableState[row][col] = false;
-
             PendingState[row][col] = false;
-
             Pending[row][col] = false;
-
             PendingTime[row][col] = 0;
-
             PendingEvent[row][col].State =
-                MKKeyState::None;
-
+                            MKKeyState::None;
             PendingEvent[row][col].Row = row;
-
             PendingEvent[row][col].Col = col;
-
-            PendingEvent[row][col].Key =
-                MKKeyCode::MK_KEY_NONE;
-
+            PendingEvent[row][col].Key = 
+                            MKKeyCode::MK_KEY_NONE;
             PendingEvent[row][col].Time = 0;
         }
     }
@@ -92,7 +82,6 @@ void MKDebounce<Board>::Begin()
 //==================================================
 // ProcessRawEvent
 //==================================================
-
 template <typename Board>
 void MKDebounce<Board>::ProcessRawEvent(
     const MKKeyEvent& event
@@ -104,14 +93,11 @@ void MKDebounce<Board>::ProcessRawEvent(
     if (event.Col >= Board::Cols)
         return;
 
-
     uint8_t row = event.Row;
     uint8_t col = event.Col;
 
-
     bool newState =
         (event.State == MKKeyState::Pressed);
-
 
     // Si el estado ya es estable, no necesitamos
     // mantener un evento pendiente.
@@ -122,18 +108,14 @@ void MKDebounce<Board>::ProcessRawEvent(
         return;
     }
 
-
     // Guardar evento completo.
     PendingEvent[row][col] = event;
-
 
     // Guardar estado candidato.
     PendingState[row][col] = newState;
 
-
     // Marcar como pendiente.
     Pending[row][col] = true;
-
 
     // Reiniciar contador de debounce.
     PendingTime[row][col] = millis();
@@ -151,7 +133,6 @@ bool MKDebounce<Board>::Update(
 {
     uint32_t currentTime = millis();
 
-
     for (uint8_t row = 0; row < Board::Rows; row++)
     {
         for (uint8_t col = 0; col < Board::Cols; col++)
@@ -159,45 +140,32 @@ bool MKDebounce<Board>::Update(
             if (!Pending[row][col])
                 continue;
 
-
             //==================================================
             // ¿Ya pasó el tiempo de debounce?
             //==================================================
-
             if ((uint32_t)(
                     currentTime - PendingTime[row][col]
-                ) < DebounceTime)
+                ) < Board::DebounceTime)
             {
                 continue;
             }
 
-
             //==================================================
             // Confirmar estado
             //==================================================
-
-            StableState[row][col] =
-                PendingState[row][col];
-
-
+            StableState[row][col] = PendingState[row][col];
             Pending[row][col] = false;
-
 
             //==================================================
             // Recuperar evento original
             //==================================================
-
             event = PendingEvent[row][col];
-
-
             // Actualizar tiempo de confirmación.
             event.Time = currentTime;
-
 
             return true;
         }
     }
-
 
     return false;
 }
