@@ -2,6 +2,8 @@
 
 #include "Config.h"
 #include "Keymap.h"
+#include "Layers.h"
+#include "LayerControl.h"
 
 #include "../../Core/KeyCodes/KeyCodes.h"
 
@@ -23,11 +25,16 @@
 
 struct Prototype2x4
 {
+    //======== Dimensiones de la matriz ==========//
     // Número de filas
     static constexpr uint8_t Rows = ROWS;
     // Número de columnas
     static constexpr uint8_t Cols = COLS;
-    
+
+    //================== Layers ==================//
+    static constexpr uint8_t LayerCount = LAYER_COUNT;
+
+    //================= Debounce =================//
     // Tiempo de debounce en milisegundos 
     static constexpr uint32_t DebounceTime = 5;
     
@@ -44,8 +51,31 @@ struct Prototype2x4
     }
 
     // Obtener código de una tecla
+    // Layer 0 / Keymap original
     static MKKeyCode GetKey(uint8_t row, uint8_t col)
     {
         return BOARD_KEYMAP[row][col];
+    }
+
+    //======== Obtener código según Layer ========// 
+    static MKKeyCode GetLayerKey( 
+        uint8_t layer, 
+        uint8_t row, 
+        uint8_t col 
+    ) 
+    { 
+        return ::GetLayerKey(layer, row, col); 
+    }
+
+    //========= Obtener acción de Layer ==========//
+    static MKLayerAction GetLayerAction(
+        uint8_t row,
+        uint8_t col
+    )
+    {
+        return ::GetLayerAction(
+            row,
+            col
+        );
     }
 };
