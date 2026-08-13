@@ -22,7 +22,7 @@ constexpr uint8_t VERSION_PATCH = 0;
 //==================================================
 
 constexpr uint8_t ROWS = 6;
-constexpr uint8_t COLS = 2;
+constexpr uint8_t COLS = 3;
 
 
 //==================================================

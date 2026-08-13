@@ -17,8 +17,9 @@ const uint8_t RowPins[ROWS] =
     12,     // R1 -> GPIO12 (D6)
     13,     // R2 -> GPIO13 (D7)
     5,      // R3 -> GPIO5  (D1)
-    4,      // R4 -> GPIO4  (D2)
-    16/**/      // R5 -> GPIO16 (D0)
+    //4,      // R4 -> GPIO4  (D2)  fila funciona
+    15,     // C2 -> GPIO15 (D8) -> PREUBA
+    16      // R5 -> GPIO16 (D0)
 };
 
 
@@ -29,8 +30,9 @@ const uint8_t RowPins[ROWS] =
 const uint8_t ColPins[COLS] =
 {
     0,      // C0 -> GPIO0  (D3) -> Layer Control
-    2/*,      // C1 -> GPIO2  (D4)
-    15,     // C2 -> GPIO15 (D8)
+    2,      // C1 -> GPIO2  (D4)
+    //15,     // C2 -> GPIO15 (D8) este pin no funciona como columna
+    4/*,      // R4 -> GPIO4  (D2) -> PRUEBA
     3,      // C3 -> GPIO3  (RX)
     1  */     // C4 -> GPIO1  (TX)
 };
