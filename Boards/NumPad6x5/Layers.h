@@ -364,7 +364,7 @@ constexpr MKKeyCode LAYER_4_KEYMAP[6][5] =
 // Obtener código de tecla según Layer
 //==================================================
 
-constexpr MKKeyCode GetLayerKey(
+/*constexpr*/ MKKeyCode GetLayerKey(
     uint8_t layer,
     uint8_t row,
     uint8_t col

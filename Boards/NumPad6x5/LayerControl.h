@@ -29,7 +29,7 @@
 // Obtener acción de Layer
 //==================================================
 
-constexpr MKLayerAction GetLayerAction(
+/*constexpr*/ MKLayerAction GetLayerAction(
     uint8_t row,
     uint8_t col
 )
